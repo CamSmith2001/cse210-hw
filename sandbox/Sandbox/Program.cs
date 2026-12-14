@@ -6,76 +6,64 @@ class Program
 {
     static void Main(string[] args)
     {
-        // Person p1 = new Person();
-        // p1._firstName = "Mary";
-        // p1._lastName = "Smith";
-        // p1._age = 25;
+    //     Console.Write("3...");
 
-        // Person p2 = new Person();
-        // p2._firstName = "John";
-        // p2._lastName = "Watkins";
-        // p2._age = 30;
+    //     Thread.Sleep(1000);
 
-        // List<Person> people = new List<Person>();
-        // people.Add(p1);
-        // people.Add(p2);
+    //     Console.Write("\b \b \b \b \b \b \b \b \b \b");
+    //     Console.Write("2...");
 
-        // foreach (Person p in people)
-        // {
-        //     Console.WriteLine(p._firstName);
-        // }
+    //     Thread.Sleep(1000);
 
-        // SaveToFile(people);
+    //     Console.Write("\b \b \b \b \b \b \b \b");
+    //     Console.Write("1...");
 
-        List<Person> newPeople = ReadFromFile();
-        foreach (Person p in newPeople)
+    //     Thread.Sleep(1000);
+    
+        int duration = 10;
+        int stop = 0;
+        while (stop != duration)
         {
-            Console.WriteLine(p._lastName);
+            stop += 1;
+
+            Console.Write("|");
+            Thread.Sleep(250);
+            Console.Write("\b \b");
+
+            Console.Write("/");
+            Thread.Sleep(250);
+            Console.Write("\b \b");
+
+            Console.Write("-");
+            Thread.Sleep(250);
+            Console.Write("\b \b");
+
+            Console.Write("\\");
+            Thread.Sleep(250);
+            Console.Write("\b \b");
+
+            Console.Write("|");
+            Thread.Sleep(250);
+            Console.Write("\b \b");
+
+            Console.Write("/");
+            Thread.Sleep(250);
+            Console.Write("\b \b");
+
+            Console.Write("-");
+            Thread.Sleep(250);
+            Console.Write("\b \b");
+
+            Console.Write("\\");
+            Thread.Sleep(250);
+            Console.Write("\b \b");
+
+            Console.Write("|");
+            Thread.Sleep(250);
+            Console.Write("\b \b");
         }
+        
     }
 
-    public static void SaveToFile(List<Person> people)
-    {
-        Console.WriteLine("Saving to file...");
-
-        string filename = "people.txt";
-
-        using (StreamWriter outputFile = new StreamWriter(filename))
-        {
-            foreach (Person p in people)
-            {
-                outputFile.WriteLine($"{p._firstName}~~{p._lastName}~~{p._age}");
-            }
-        }
-    }
-
-    public static List<Person> ReadFromFile()
-    {
-        Console.WriteLine("Reading list from file...");
-        List<Person> people = new List<Person>();
-        string filename = "people.txt";
-
-        string[] lines = System.IO.File.ReadAllLines(filename);
-
-        foreach (string line in lines)
-        {
-            // Console.WriteLine(line);
-            // line will look like this: "Mary~~Smith~~25"
-            string[] parts = line.Split("~~");
-
-            // parts[0] - Mary
-            // parts[1] - Smith
-            // parts[2] - 25
-
-            Person newPerson = new Person();
-            newPerson._firstName = parts[0];
-            newPerson._lastName = parts[1];
-            newPerson._age = int.Parse(parts[2]);
-
-            people.Add(newPerson);
-        }
-
-        return people;
-    }
     
 }
