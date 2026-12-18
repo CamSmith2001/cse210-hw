@@ -2,7 +2,7 @@ public class Run : Activity
 {
     private double _distance;
 
-    public Run(string activityType, float time, string date, double distance)
+    public Run(string activityType, double time, string date, double distance)
         : base(activityType, time, date)
     {
         _distance = distance;
